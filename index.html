@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f2f2f2; }
+        .card { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        input, select { padding: 10px; margin: 5px; width: 200px; }
+        button { padding: 10px 20px; background: blue; color: white; border: none; }
+    </style>
+</head>
+<body>
+
+<h1>Smart Task Management System</h1>
+
+<div class="card">
+    <h3>Analytics</h3>
+    <p>Total Tasks: {{ analytics.total }}</p>
+    <p>Completed Tasks: {{ analytics.completed }}</p>
+    <p>Pending Tasks: {{ analytics.pending }}</p>
+    <p>Completion Percentage: {{ analytics.percentage }}%</p>
+</div>
+
+<div class="card">
+<form method="POST" action="/add_task">
+    <input type="text" name="title" placeholder="Task Title" required>
+    <input type="text" name="description" placeholder="Description" required>
+
+    <select name="priority">
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+    </select>
+
+    <select name="status">
+        <option>Pending</option>
+        <option>Completed</option>
+    </select>
+
+    <button type="submit">Add Task</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Task List</h3>
+
+{% for task in tasks %}
+<div>
+    <h4>{{ task.title }}</h4>
+    <p>{{ task.description }}</p>
+    <p>{{ task.priority }} | {{ task.status }}</p>
+    <a href="/delete_task/{{ task.id }}">Delete</a>
+</div>
+<hr>
+{% endfor %}
+</div>
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>
